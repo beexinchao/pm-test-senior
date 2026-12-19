@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><!-- PATCH -->
+<title>Bài test năng lực PM – Senior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#eef2f6; --line:#d8dfe8;
+  --fg:#16223a; --muted:#5b6880; --accent:#0e7a70; --accent-ink:#ffffff; --accent-soft:#dcf1ee;
+  --warn:#a8650b; --warn-soft:#fdf0d9; --bad:#b42318; --bad-soft:#fde4e1; --good:#16794a; --good-soft:#dcf3e6;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:10px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0e141f; --surface:#161f2e; --surface-2:#1d2839; --line:#2b3850;
+  --fg:#e4eaf3; --muted:#97a3b8; --accent:#3cc2b4; --accent-ink:#06201d; --accent-soft:#143a37;
+  --warn:#f0b452; --warn-soft:#3a2c12; --bad:#ff8a7a; --bad-soft:#3d1a17; --good:#5fd39a; --good-soft:#143323; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:clamp(24px,4vw,32px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:700}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.link{border:none;background:none;color:var(--muted);text-decoration:underline;padding:4px;font-weight:500}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=email],input[type=number],textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:100%}
+textarea{resize:vertical;min-height:150px}
+label.field{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.chip.ok{background:var(--good-soft);color:var(--good)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.acc{background:var(--accent-soft);color:var(--accent)}
+.note{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 16px}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.bad{border-color:var(--bad);background:var(--bad-soft)}
+.note.ok{border-color:var(--good);background:var(--good-soft)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.top .lead{max-width:62ch;margin-top:8px;color:var(--muted)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}
+@media (max-width:560px){.who{grid-template-columns:1fr}}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:860px){.levels{grid-template-columns:1fr}}
+.lvl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
+.lvl .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-block:1px solid var(--line);padding-block:10px}
+.lvl .meta b{display:block;font-family:var(--f-mono);font-size:20px;font-variant-numeric:tabular-nums}
+.lvl .meta span{font-size:12px;color:var(--muted)}
+.lvl .doms{display:flex;flex-wrap:wrap;gap:6px}
+.lvl .act{margin-top:auto}
+.confirm{margin-top:20px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:16px 18px}
+.confirm ul{margin:8px 0 12px;padding-left:20px}
+.std{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.std{grid-template-columns:1fr}}
+.std ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar .ttl{flex:1;min-width:0}
+.bar .ttl b{display:block}
+.bar .ttl small{color:var(--muted)}
+.timer{font-family:var(--f-mono);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;padding:4px 14px;border-radius:8px;background:var(--surface-2)}
+.timer.warn{background:var(--warn-soft);color:var(--warn)}
+.timer.bad{background:var(--bad-soft);color:var(--bad);animation:pulse 1s steps(2) infinite}
+@keyframes pulse{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.timer.bad{animation:none}}
+.progress{height:4px;background:var(--surface-2)}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
+@media (max-width:860px){.sheet{grid-template-columns:1fr}.rail{order:-1}}
+.rail{position:sticky;top:92px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+@media (max-width:860px){.rail{position:static}}
+.navgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+@media (max-width:860px){.navgrid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}}
+.navgrid a{font-family:var(--f-mono);font-size:12px;text-align:center;padding:6px 0;border-radius:6px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
+.navgrid a.done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.sec-h{margin:8px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;scroll-margin-top:110px}
+.q+.q{margin-top:12px}
+.q .qh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.q .num{font-family:var(--f-mono);font-weight:700;color:var(--accent)}
+.q .text{font-weight:500;margin-bottom:12px;max-width:75ch}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:4px;accent-color:var(--accent)}
+.opt .k{font-family:var(--f-mono);font-weight:700;color:var(--muted)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+.submitbox{margin-top:24px}
+.save{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-block:16px}
+.tabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:var(--surface-2)}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr.sel{background:var(--accent-soft)}
+.detail{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi b{display:block;font-family:var(--f-mono);font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.dombars{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) 56px;gap:8px 12px;align-items:center;font-size:14px}
+.dombars .track{height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.dombars .track i{display:block;height:100%;background:var(--accent)}
+.dombars .v{font-family:var(--f-mono);font-size:13px;text-align:right}
+.ans{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px;font-size:14px;align-items:baseline}
+.ans .id{font-family:var(--f-mono);color:var(--muted)}
+.essay-r{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.essay-r .resp{white-space:pre-wrap;background:var(--surface-2);border-radius:8px;padding:12px;max-width:80ch;overflow-wrap:anywhere}
+.essay-r .hint{font-size:13px;color:var(--muted)}
+.scorein{width:96px}
+.codebox{font-family:var(--f-mono);font-size:12px;min-height:110px}
+
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="muted">Đang tải bài test…</p></div></div>
+<script>
+/* ================== CẤU HÌNH ==================
+   Dán URL Web App của Google Apps Script (xem file apps-script.gs) vào SUBMIT_URL
+   để bài nộp tự động ghi vào Google Sheet. Để trống: ứng viên tải file bài làm và gửi email. */
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzSXECA0HMUaq87fpC8HHVyhZbn1OeL4Vg8vpIzTaUo-4iexhgOsEZiBdrHzXzOnhu0/exec";
+const HR_CONTACT = "bộ phận tuyển dụng";
+/* ===== PATCH: link riêng + chỉ làm một lần (phần còn lại của file là code gốc) ===== */
+const TOKEN = (new URLSearchParams(location.search).get("t") || "").trim();   // mỗi ứng viên một link ...?t=<mã>
+const PFX = "pmtest_" + TOKEN.slice(0, 16) + "_";                             // khoá lưu cục bộ theo từng link
+let CAND_NAME = "";                                                           // họ tên do máy chủ trả về
+async function postApi(body){
+  const r = await fetch(SUBMIT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(body)});
+  return JSON.parse(await r.text());
+}
+function gateMsg(title, text, retry){
+  stopTimer();
+  mount(el("div",{class:"wrap stack",style:"max-width:680px"},
+    el("div",{class:"eyebrow",text:"Bài test năng lực PM – Senior"}), el("h1",{text:title}), el("p",{class:"muted",text}),
+    retry ? el("div",{}, el("button",{class:"btn primary",onclick:()=>location.reload()},"Thử lại")) : null));
+}
+/* hộp xác nhận lớn: bấm bắt đầu là link bị khoá, chỉ làm MỘT lần duy nhất */
+function oneTimeModal(onOk){
+  const mins = BANK[LV].minutes;
+  const ov = el("div",{id:"once-modal",role:"dialog","aria-modal":"true",style:"position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.78);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto"});
+  const chk = el("input",{type:"checkbox",id:"once-chk",style:"width:24px;height:24px;flex:none;margin-top:2px;cursor:pointer"});
+  const go = el("button",{class:"btn primary",disabled:true,style:"font-size:17px;padding:14px 20px"},"Tôi đã hiểu – Bắt đầu làm bài ngay");
+  chk.addEventListener("change",()=>{ go.disabled = !chk.checked; });
+  go.addEventListener("click",()=>{ if (!chk.checked) return; go.disabled = true; ov.remove(); onOk(); });
+  const back = el("button",{class:"btn",style:"font-size:16px;padding:14px 20px",onclick:()=>ov.remove()},"Quay lại");
+  const li = (t)=>el("li",{style:"margin:10px 0;font-size:17px;line-height:1.5"}, t);
+  ov.append(el("div",{style:"background:#fff;color:#111;max-width:640px;width:100%;border-radius:14px;border:5px solid #b91c1c;padding:26px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.45)"},
+    el("div",{style:"font-size:34px;line-height:1"},"⚠️"),
+    el("h2",{style:"color:#b91c1c;font-size:28px;line-height:1.25;margin:8px 0 6px;text-transform:uppercase"},"Chỉ được làm bài MỘT LẦN DUY NHẤT"),
+    el("p",{style:"font-size:18px;font-weight:700;margin:0 0 6px"},"Ngay khi bạn bấm nút xanh bên dưới:"),
+    el("ul",{style:"margin:0 0 12px;padding-left:22px"},
+      li(el("span",{},"Đồng hồ ",el("b",{text:mins+" phút"})," bắt đầu chạy và ",el("b",{text:"không thể dừng lại"}),".")),
+      li(el("span",{},"Link này bị ",el("b",{style:"color:#b91c1c",text:"KHOÁ VĨNH VIỄN"}),": bạn ",el("b",{style:"color:#b91c1c",text:"KHÔNG THỂ LÀM LẠI LẦN THỨ HAI"}),", kể cả khi bấm nhầm, đóng tab, mất mạng hoặc hỏng máy.")),
+      li("Nếu lỡ đóng tab, chỉ mở lại được đúng link này trên CÙNG trình duyệt, CÙNG máy để làm tiếp. Mở trên thiết bị khác sẽ báo link đã sử dụng."),
+      li("Đề thi chỉ hiện ra sau khi bạn bấm bắt đầu.")),
+    el("label",{for:"once-chk",style:"display:flex;gap:12px;align-items:flex-start;background:#fef2f2;border:2px solid #fecaca;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:700;line-height:1.45;cursor:pointer"},
+      chk, el("span",{text:"Tôi đã đọc kỹ và hiểu rằng link này chỉ làm được MỘT lần duy nhất, bấm bắt đầu rồi sẽ không được làm lại."})),
+    el("div",{style:"display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"}, go, back)));
+  document.body.append(ov);
+  chk.focus();
+}
+/* tự lưu bài đang làm lên máy chủ mỗi 20 giây (nếu có thay đổi) */
+let _dirty = false;
+setInterval(function(){
+  if (!_dirty || !S.att || S.att.status !== "in_progress" || !S.att.key) return;
+  _dirty = false;
+  postApi({a:"save", t:TOKEN, k:S.att.key, attempt:{answers:S.att.answers, tabSwitches:S.att.tabSwitches||0}}).then(function(r){ if (!r || !r.ok) _dirty = true; }).catch(function(){ _dirty = true; });
+}, 20000);
+/* ===== hết PATCH ===== */
+/* ============================================== */
+/* PATCH: nội dung câu hỏi KHÔNG nằm trong trang; máy chủ chỉ gửi sau khi ứng viên bấm bắt đầu (ở đây chỉ giữ id để đếm số câu) */
+const BANK = {"senior":{"title":"Senior PM","minutes":75,"pass":75,"blurb":"Trên 5 năm kinh nghiệm. Dự báo, quản trị danh mục, phục hồi dự án, lãnh đạo và đạo đức nghề nghiệp.","mcq":[{"id":"s1"},{"id":"s2"},{"id":"s3"},{"id":"s4"},{"id":"s5"},{"id":"s6"},{"id":"s7"},{"id":"s8"},{"id":"s9"},{"id":"s10"},{"id":"s11"},{"id":"s12"},{"id":"s13"},{"id":"s14"},{"id":"s15"},{"id":"s16"},{"id":"s17"},{"id":"s18"},{"id":"s19"},{"id":"s20"},{"id":"s21"},{"id":"s22"},{"id":"s23"},{"id":"s24"},{"id":"s25"}],"essay":[{"id":"se1"},{"id":"se2"},{"id":"se3"}]}};
+const LEVELS = ["junior","middle","senior"];
+const DOM = {
+  SH:"Stakeholders", TM:"Team", DA:"Approach & Life Cycle", PL:"Planning",
+  PW:"Project Work", DL:"Delivery", MS:"Measurement", UN:"Uncertainty",
+  PS:"Power Skills", BA:"Business Acumen"
+};
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)){
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "text") n.textContent = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()){ if (c == null || c === false) continue; n.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return n;
+}
+function mount(...nodes){ document.getElementById("app").replaceChildren(...nodes); window.scrollTo(0,0); }
+function fmtTime(ms){ ms=Math.max(0,ms); const s=Math.ceil(ms/1000); const m=Math.floor(s/60), r=s%60; return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0"); }
+function fmtDate(t){ if(!t) return "—"; return new Date(t).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function allQ(lv){ return [...BANK[lv].mcq, ...BANK[lv].essay]; }
+function isAnswered(v){ return typeof v==="number" || (typeof v==="string" && v.trim().length>0); }
+function answeredCount(lv, ans){ return allQ(lv).filter(q => isAnswered(ans[q.id])).length; }
+function domsOf(lv){ return [...new Set(BANK[lv].mcq.map(q=>q.d))]; }
+function encodeCode(obj){ return "PMT1:" + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }
+function decodeCode(s){
+  s = s.trim();
+  if (s.startsWith("PMT1:")) return JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+  return JSON.parse(s);
+}
+function downloadText(filename, text, type){
+  const url = URL.createObjectURL(new Blob([text], {type: type || "application/json;charset=utf-8"}));
+  const a = el("a",{href:url, download:filename}); document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+function slug(s){ return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "ung-vien"; }
+
+
+/* File này chỉ chứa MỘT cấp độ: lấy từ BANK, không dùng LEVELS của common.js. */
+const LV = Object.keys(BANK)[0];
+const LV_LABEL = LV.charAt(0).toUpperCase() + LV.slice(1);
+document.title = "Bài test năng lực PM – " + LV_LABEL;
+
+const S = { attempts:{}, level:LV, att:null, timerId:null, confirmStart:false, resetAsk:false };
+
+(async function boot(){
+  /* PATCH: kiểm tra link với máy chủ trước khi cho làm bài */
+  if (!TOKEN) return gateMsg("Link không hợp lệ", "Đường dẫn thiếu mã ứng viên. Vui lòng dùng đúng link mà bộ phận tuyển dụng đã gửi cho bạn.");
+  if (!SUBMIT_URL) return gateMsg("Hệ thống chưa sẵn sàng", "Bài test chưa được cấu hình. Vui lòng liên hệ bộ phận tuyển dụng.");
+  let info;
+  try { info = await postApi({a:"info", t:TOKEN}); } catch(e){ return gateMsg("Không kết nối được máy chủ", "Vui lòng kiểm tra mạng rồi thử lại. Nếu bạn đang làm dở, bài làm vẫn được giữ trên máy này.", true); }
+  if (!info.ok) return gateMsg("Link không hợp lệ", "Không tìm thấy bài test ứng với link này. Vui lòng kiểm tra lại link hoặc liên hệ bộ phận tuyển dụng.");
+  CAND_NAME = info.name || "";
+  const saved = lsGet(PFX+LV);
+  if (saved && saved.level===LV && saved.token===TOKEN) S.attempts[LV] = saved;
+  const a = S.attempts[LV];
+  if (info.state === "new"){ if (a){ lsDel(PFX+LV); S.attempts = {}; } return renderHome(); }   // link mới (hoặc đã được cấp lại)
+  const used = ()=>gateMsg("Link này đã được sử dụng", "Mỗi link chỉ làm được một lần và link này đã được dùng"+(info.state==="in_progress" ? " trên một trình duyệt hoặc thiết bị khác." : ".")+" Nếu bạn cho rằng đây là nhầm lẫn (ví dụ bị mất kết nối giữa chừng), vui lòng liên hệ "+HR_CONTACT+".");
+  if (!a || !a.key) return used();
+  if (info.state === "submitted"){                              // máy chủ đã nhận bài (nộp tay, tự nộp hoặc hết giờ)
+    if (a.status !== "submitted"){                               // hết giờ khi ứng viên không còn ở trên trang
+      a.status="submitted"; a.submittedAt=a.deadline; a.autoSubmitted=true; a.sent=true; lsSet(PFX+LV, a); S.attempts[LV] = a;
+      return gateMsg("Đã hết thời gian làm bài", "Hệ thống đã thu phần bài làm bạn đã lưu trước khi hết giờ. Bộ phận tuyển dụng sẽ liên hệ với bạn.");
+    }
+    a.sent = true; lsSet(PFX+LV, a); S.attempts[LV] = a;
+    return renderDone(LV, false, "sent");
+  }
+  if (a.status === "submitted") return renderHome();            // đã bấm nộp nhưng chưa gửi được: cho tải file / gửi lại
+  /* ===== hết PATCH, phần dưới là code gốc ===== */
+  if (a.status==="in_progress"){
+    if (Date.now() >= a.deadline){ S.att = a; submit(true); return; }
+    startTest(LV, a);
+  } else renderHome();
+})();
+
+function stopTimer(){ if (S.timerId){ clearInterval(S.timerId); S.timerId=null; } }
+
+/* ---------- trang chọn bài ---------- */
+function renderHome(){
+  stopTimer();
+  const curN = document.getElementById("cand-name"), curE = document.getElementById("cand-email");
+  const typed = { name: curN ? curN.value : "", email: curE ? curE.value : "" };
+  const prev = (typed.name || typed.email) ? typed : Object.values(S.attempts).find(a=>a && a.name);
+  const name = el("input",{type:"text",id:"cand-name",autocomplete:"name",placeholder:"Nguyễn Văn A"});
+  const email = el("input",{type:"email",id:"cand-email",autocomplete:"email",placeholder:"ten@email.com"});
+  if (prev){ name.value = prev.name||""; email.value = prev.email||""; }
+  if (CAND_NAME){ name.value = CAND_NAME; name.readOnly = true; }   /* PATCH: tên do bộ phận tuyển dụng đặt cho link này */
+
+  const lv = LV, b = BANK[lv], a = S.attempts[lv];
+  let act;
+  if (a && a.status==="submitted") act = el("div",{class:"row"},
+    el("span",{class:"chip ok",text:"Đã nộp bài"}),
+    el("button",{class:"btn link",onclick:()=>renderDone(lv,false)},"Xem lại mã bài làm"));
+  else if (a && a.status==="in_progress") act = el("button",{class:"btn primary",onclick:()=>startTest(lv,a)},"Tiếp tục làm bài");
+  else act = el("button",{class:"btn primary",onclick:()=>{ S.confirmStart=true; renderHome(); }},"Bắt đầu bài "+b.title);
+  const card = el("article",{class:"lvl",style:"max-width:720px;margin-top:20px"},
+    el("div",{class:"eyebrow",text:LV_LABEL.toUpperCase()}),
+    el("h2",{text:b.title}),
+    el("p",{class:"muted",text:b.blurb}),
+    el("div",{class:"meta"},
+      el("div",{}, el("b",{text:b.minutes}), el("span",{text:"phút"})),
+      el("div",{}, el("b",{text:b.mcq.length}), el("span",{text:"trắc nghiệm"})),
+      el("div",{}, el("b",{text:b.essay.length}), el("span",{text:"tự luận"}))),
+    el("div",{class:"act"}, act));
+
+  let confirmBox = null;
+  if (S.confirmStart){
+    const err = el("p",{role:"alert",style:"color:var(--bad)",text:S.startErr||""});   /* PATCH: hiện lỗi khi chưa bắt đầu được */
+    confirmBox = el("section",{class:"confirm",id:"confirm"},
+      el("h3",{text:`Sẵn sàng làm bài ${b.title}?`}),
+      el("ul",{},
+        el("li",{text:`Thời gian làm bài ${b.minutes} phút, tính liên tục từ lúc bấm bắt đầu. Đóng trình duyệt đồng hồ vẫn chạy.`}),
+        el("li",{text:`Gồm ${b.mcq.length} câu trắc nghiệm (70% điểm) và ${b.essay.length} câu tự luận (30% điểm).`}),
+        el("li",{text:"Bài được lưu tự động trên trình duyệt này. Hết giờ hệ thống tự nộp bài."}),
+        el("li",{text:"Link này chỉ làm được MỘT lần: sau khi bấm bắt đầu, bạn không thể làm lại hoặc mở bài trên thiết bị khác. Nếu lỡ đóng tab, hãy mở lại đúng link trên cùng trình duyệt này để làm tiếp."}),   /* PATCH */
+        el("li",{text:"Số lần bạn rời khỏi tab làm bài sẽ được ghi nhận."})),
+      el("div",{class:"row"},
+        el("button",{class:"btn primary",onclick:(ev)=>{
+          const nm=name.value.trim(), em=email.value.trim();
+          if (!nm || !/^\S+@\S+\.\S+$/.test(em)){ err.textContent="Nhập họ tên và email hợp lệ ở phần Thông tin ứng viên trước khi bắt đầu."; name.focus(); return; }
+          const btn = ev.target;
+          oneTimeModal(()=>{ btn.disabled = true; createAttempt(lv, nm, em); });   /* PATCH: hộp xác nhận lớn "chỉ làm một lần", chống bấm đúp */
+        }},"Bắt đầu tính giờ"),
+        el("button",{class:"btn",onclick:()=>{ S.confirmStart=false; renderHome(); }},"Huỷ")),
+      err);
+  }
+
+  let resetBox = null;
+  if (Object.keys(S.attempts).length){
+    resetBox = S.resetAsk
+      ? el("div",{class:"note warn row",style:"margin-top:24px"},
+          el("span",{text:"Xoá toàn bộ bài làm đã lưu trên trình duyệt này (dùng khi máy được dùng cho ứng viên khác)?"}),
+          el("button",{class:"btn danger",onclick:()=>{ lsDel(PFX+LV); S.attempts={}; S.resetAsk=false; renderHome(); }},"Xoá"),
+          el("button",{class:"btn",onclick:()=>{ S.resetAsk=false; renderHome(); }},"Không"))
+      : el("p",{style:"margin-top:24px"}, el("button",{class:"btn link",onclick:()=>{ S.resetAsk=true; renderHome(); }},"Dọn dữ liệu bài làm trên máy này"));
+  }
+
+  mount(el("div",{class:"wrap"},
+    el("header",{class:"top"},
+      el("div",{},
+        el("div",{class:"eyebrow",text:"Đánh giá năng lực Project Manager"}),
+        el("h1",{text:"Bài test năng lực PM – "+LV_LABEL}))),
+    el("section",{class:"stack"},
+      el("h3",{text:"Thông tin ứng viên"}),
+      el("div",{class:"who"},
+        el("label",{class:"field",for:"cand-name"},"Họ và tên",name),
+        el("label",{class:"field",for:"cand-email"},"Email",email))),
+    card,
+    confirmBox,
+    el("section",{class:"std",style:"grid-template-columns:1fr;max-width:720px"},
+      el("div",{class:"note"}, el("h3",{text:"Cách tính điểm"}),
+        el("ul",{},
+          el("li",{text:"Trắc nghiệm: 1 đáp án đúng mỗi câu, chiếm 70% tổng điểm."}),
+          el("li",{text:"Tự luận: mỗi câu tối đa 10 điểm, chiếm 30% tổng điểm."}),
+          el("li",{text:"Kết quả sẽ được thông báo sau khi hoàn tất chấm bài."})))),
+    resetBox));
+  if (S.confirmStart){ const c=document.getElementById("confirm"); c && c.scrollIntoView({block:"center"}); }
+}
+
+/* ---------- vòng đời bài làm ---------- */
+async function createAttempt(lv, name, email){
+  /* PATCH: xin máy chủ "mở lượt làm" – chỉ thành công đúng MỘT lần cho mỗi link; giờ bắt đầu/hết hạn lấy theo máy chủ */
+  S.startErr = "";
+  let r;
+  try { r = await postApi({a:"start", t:TOKEN, name, email}); }
+  catch(e){ S.startErr = "Không kết nối được máy chủ. Kiểm tra mạng rồi bấm lại."; S.confirmStart = true; return renderHome(); }
+  if (!r.ok){
+    if (r.err === "used") return gateMsg("Link này đã được sử dụng", "Mỗi link chỉ làm được một lần. Vui lòng liên hệ "+HR_CONTACT+" nếu bạn cho rằng đây là nhầm lẫn.");
+    S.startErr = "Chưa bắt đầu được, vui lòng thử lại."; S.confirmStart = true; return renderHome();
+  }
+  if (Array.isArray(r.mcq) && Array.isArray(r.essay)){ BANK[lv].mcq = r.mcq; BANK[lv].essay = r.essay; S.bankReady = true; }   /* đề thi do máy chủ gửi, không nằm trong trang */
+  const now = Date.now();
+  const a = { id: now.toString(36)+"-"+Math.random().toString(36).slice(2,8), name: r.name || name, email, level:lv,
+              token: TOKEN, key: r.key,
+              status:"in_progress", startedAt:now, deadline: now + (r.deadline - r.now),
+              answers:{}, tabSwitches:0, userAgent:navigator.userAgent.slice(0,200) };
+  lsSet(PFX+lv, a);
+  S.attempts[lv] = a; S.confirmStart = false;
+  startTest(lv, a);
+}
+function persist(patch){
+  if (patch.answers) patch = {...patch, answers:{...S.att.answers, ...patch.answers}};
+  Object.assign(S.att, patch); _dirty = true;   /* PATCH: đánh dấu cần tự lưu lên máy chủ */
+  lsSet(PFX+S.level, S.att);
+  S.attempts[S.level] = S.att;
+  const n = document.getElementById("save-state");
+  if (n) n.textContent = "Đã lưu " + new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+document.addEventListener("visibilitychange", ()=>{
+  if (document.visibilityState==="hidden" && S.att && S.att.status==="in_progress") persist({tabSwitches:(S.att.tabSwitches||0)+1});
+});
+
+/* ---------- màn hình làm bài ---------- */
+function startTest(lv, a){
+  if (!S.bankReady){   /* PATCH: đề chỉ tải từ máy chủ khi đang trong lượt làm hợp lệ (có khoá lượt làm) */
+    if (S.bankLoading) return;
+    S.bankLoading = true;
+    gateMsg("Đang tải đề thi…", "Vui lòng chờ trong giây lát.");
+    postApi({a:"bank", t:TOKEN, k:a.key}).then(function(r){
+      S.bankLoading = false;
+      if (r && r.ok && Array.isArray(r.mcq) && Array.isArray(r.essay)){ BANK[lv].mcq = r.mcq; BANK[lv].essay = r.essay; S.bankReady = true; startTest(lv, a); }
+      else gateMsg("Không tải được đề thi", "Lượt làm bài này không còn hợp lệ trên trình duyệt này. Vui lòng liên hệ "+HR_CONTACT+".");
+    }).catch(function(){ S.bankLoading = false; gateMsg("Không tải được đề thi", "Vui lòng kiểm tra mạng rồi thử lại. Bài làm của bạn vẫn được giữ.", true); });
+    return;
+  }
+  S.level = lv; S.att = a; S.att.answers = S.att.answers || {};
+  const b = BANK[lv], total = allQ(lv).length;
+  const timer = el("div",{class:"timer",title:"Thời gian còn lại"},"--:--");
+  const prog = el("i",{style:"width:0%"});
+  const progTxt = el("small",{});
+  const nav = el("nav",{class:"navgrid","aria-label":"Danh sách câu hỏi"});
+  const navLinks = {};
+  allQ(lv).forEach((q,i)=>{ const l=el("a",{href:"#q-"+q.id,onclick:(e)=>{e.preventDefault();document.getElementById("q-"+q.id).scrollIntoView({behavior:"smooth",block:"start"});}},String(i+1)); navLinks[q.id]=l; nav.append(l); });
+  function refresh(){
+    const n = answeredCount(lv, S.att.answers);
+    prog.style.width = (n/total*100)+"%";
+    progTxt.textContent = `${n}/${total} câu đã trả lời`;
+    for (const q of allQ(lv)) navLinks[q.id].classList.toggle("done", isAnswered(S.att.answers[q.id]));
+  }
+  const mcqNodes = b.mcq.map((q,i)=> el("article",{class:"q",id:"q-"+q.id},
+    el("div",{class:"qh"}, el("span",{class:"num",text:"Câu "+(i+1)})),
+    el("p",{class:"text",text:q.q}),
+    el("div",{class:"opts",role:"radiogroup"}, q.o.map((o,k)=>{
+      const inp = el("input",{type:"radio",name:"r-"+q.id,id:`r-${q.id}-${k}`,value:k});
+      if (S.att.answers[q.id]===k) inp.checked = true;
+      inp.addEventListener("change",()=>{ persist({answers:{[q.id]:k}}); refresh(); });
+      return el("label",{class:"opt",for:`r-${q.id}-${k}`}, inp, el("span",{}, el("span",{class:"k",text:"ABCD"[k]+". "}), o));
+    }))));
+  let typingTimer = null;
+  const essayNodes = b.essay.map((q,i)=>{
+    const ta = el("textarea",{id:"t-"+q.id,rows:"8",maxlength:"12000",placeholder:"Nhập câu trả lời…"});
+    ta.value = S.att.answers[q.id] || "";
+    const cnt = el("div",{class:"count"});
+    const upd = ()=>{ cnt.textContent = ta.value.trim().split(/\s+/).filter(Boolean).length+" từ"; };
+    upd();
+    ta.addEventListener("input",()=>{ upd(); clearTimeout(typingTimer); typingTimer=setTimeout(()=>{ persist({answers:{[q.id]:ta.value}}); refresh(); },600); });
+    ta.addEventListener("blur",()=>{ clearTimeout(typingTimer); persist({answers:{[q.id]:ta.value}}); refresh(); });
+    return el("article",{class:"q",id:"q-"+q.id},
+      el("div",{class:"qh"}, el("span",{class:"num",text:"Câu "+(b.mcq.length+i+1)}), el("span",{class:"chip acc",text:"Tự luận · 10 điểm"})),
+      el("p",{class:"text",text:q.q}),
+      el("label",{for:"t-"+q.id,class:"muted",style:"font-size:13px"},"Câu trả lời của bạn"), ta, cnt);
+  });
+  function flushEssays(){ const p={}; for (const q of b.essay){ const t=document.getElementById("t-"+q.id); if (t) p[q.id]=t.value; } persist({answers:p}); }
+  S.flushEssays = flushEssays;
+
+  const submitArea = el("div",{class:"submitbox"});
+  const submitBtn = el("button",{class:"btn primary",onclick:()=>showSubmit()},"Nộp bài");
+  function showSubmit(){
+    flushEssays(); refresh();
+    const left = total - answeredCount(lv, S.att.answers);
+    submitArea.replaceChildren(el("div",{class:"note "+(left?"warn":"")},
+      el("h3",{text:"Nộp bài?"}),
+      el("p",{style:"margin-block:6px 12px",text: left ? `Bạn còn ${left} câu chưa trả lời. Sau khi nộp sẽ không sửa được nữa.` : "Bạn đã trả lời tất cả câu hỏi. Sau khi nộp sẽ không sửa được nữa."}),
+      el("div",{class:"row"},
+        el("button",{class:"btn primary",onclick:(e)=>{ e.target.disabled=true; submit(false); }},"Xác nhận nộp bài"),
+        el("button",{class:"btn",onclick:()=>submitArea.replaceChildren(submitBtn)},"Quay lại làm tiếp"))));
+    submitArea.scrollIntoView({block:"center"});
+  }
+  submitArea.append(submitBtn);
+
+  mount(
+    el("div",{class:"bar"},
+      el("div",{class:"in"},
+        el("div",{class:"ttl"}, el("b",{text:`Bài test ${b.title} · ${S.att.name||""}`}), progTxt),
+        el("span",{class:"save",id:"save-state",text:"Tự động lưu"}),
+        timer,
+        el("button",{class:"btn primary",onclick:showSubmit},"Nộp bài")),
+      el("div",{class:"progress"},prog)),
+    el("div",{class:"wrap"},
+      el("div",{class:"sheet"},
+        el("main",{},
+          el("div",{class:"sec-h"}, el("h2",{text:"Phần A · Trắc nghiệm"}), el("span",{class:"muted",text:`${b.mcq.length} câu · chọn 1 đáp án đúng nhất`})),
+          mcqNodes,
+          el("div",{class:"sec-h",style:"margin-top:28px"}, el("h2",{text:"Phần B · Tự luận tình huống"}), el("span",{class:"muted",text:"Trình bày ngắn gọn, có cấu trúc"})),
+          essayNodes,
+          submitArea),
+        el("aside",{class:"rail"}, el("h3",{text:"Câu hỏi"}), el("p",{class:"muted",style:"font-size:13px",text:"Ô được tô màu là câu đã trả lời."}), nav))));
+  refresh();
+  stopTimer();
+  const tick = ()=>{
+    const left = S.att.deadline - Date.now();
+    timer.textContent = fmtTime(left);
+    timer.className = "timer" + (left<=60000?" bad":left<=300000?" warn":"");
+    if (left<=0){ stopTimer(); submit(true); }
+  };
+  tick(); S.timerId = setInterval(tick, 500);
+}
+
+/* ---------- nộp bài ---------- */
+async function submit(auto){
+  stopTimer();
+  if (S.flushEssays && S.att.status==="in_progress") S.flushEssays();
+  const lv = S.level;
+  Object.assign(S.att, { status:"submitted", submittedAt: auto ? Math.min(Date.now(), S.att.deadline) : Date.now(), autoSubmitted: !!auto });
+  lsSet(PFX+lv, S.att);
+  S.attempts[lv] = S.att;
+  renderDone(lv, auto, "sending");
+  const ok = await send(S.att);
+  S.att.sent = ok; lsSet(PFX+lv, S.att);
+  renderDone(lv, auto, ok ? "sent" : "manual");
+}
+async function send(a){
+  if (!SUBMIT_URL) return false;
+  try{
+    /* PATCH: gửi kèm mã link + khoá lượt làm và đọc phản hồi để biết máy chủ đã nhận bài thật hay chưa */
+    const r = await postApi({a:"submit", t:TOKEN, k:a.key, attempt:a});
+    return !!(r && r.ok);
+  }catch(e){ return false; }
+}
+
+function renderDone(lv, auto, state){
+  const a = S.attempts[lv];
+  if (!state) state = a.sent ? "sent" : (SUBMIT_URL ? "manual" : "manual");
+  const code = encodeCode(a);
+  const fname = `bai-test-${lv}-${slug(a.name)}.json`;
+  const ta = el("textarea",{class:"codebox",id:"code-out",readonly:true}); ta.value = code;
+  const msg = el("span",{class:"muted"});
+  const backup = el("div",{class:"stack"},
+    el("div",{class:"row"},
+      el("button",{class:"btn "+(state==="manual"?"primary":""),onclick:()=>downloadText(fname, JSON.stringify(a,null,2))},"Tải file bài làm (.json)"),
+      el("button",{class:"btn",onclick:async()=>{
+        try{ await navigator.clipboard.writeText(code); msg.textContent="Đã sao chép mã bài làm."; }
+        catch(e){ ta.focus(); ta.select(); msg.textContent="Mã đã được bôi đen, nhấn Ctrl+C để sao chép."; }
+      }},"Sao chép mã bài làm"),
+      state==="manual" && SUBMIT_URL ? el("button",{class:"btn",onclick:async(e)=>{ e.target.disabled=true; const ok=await send(a); a.sent=ok; lsSet(PFX+lv,a); renderDone(lv,auto,ok?"sent":"manual"); }},"Thử gửi lại") : null,
+      msg),
+    ta);
+  let head;
+  if (state==="sending") head = el("div",{class:"note"}, el("p",{text:"Đang gửi bài làm…"}));
+  else if (state==="sent") head = el("div",{class:"note ok"}, el("p",{},el("b",{text:"Bài làm đã được gửi về hệ thống. "}), `${HR_CONTACT[0].toUpperCase()+HR_CONTACT.slice(1)} sẽ chấm phần tự luận và liên hệ với bạn. Bạn có thể tải thêm file bài làm để lưu lại.`));
+  else head = el("div",{class:"note warn"}, el("p",{},el("b",{text:"Bước cuối: gửi bài làm. "}), `Bấm "Tải file bài làm" và gửi file đó qua email cho ${HR_CONTACT}. Nếu không đính kèm được file, sao chép mã bài làm bên dưới và dán vào email.`));
+  mount(el("div",{class:"wrap stack",style:"max-width:760px"},
+    el("div",{class:"eyebrow",text:"Đã nộp bài"}),
+    el("h1",{text:`Cảm ơn ${a.name||"bạn"} đã hoàn thành bài ${BANK[lv].title}`}),
+    el("p",{class:"muted",text:(auto?"Hết giờ, hệ thống đã tự nộp bài. ":"")+`Nộp lúc ${fmtDate(a.submittedAt)} · ${answeredCount(lv,a.answers||{})}/${allQ(lv).length} câu đã trả lời.`}),
+    head, state==="sending" ? null : backup,
+    el("div",{}, el("button",{class:"btn",onclick:renderHome},"Về trang đầu"))));
+}
+</script>
+</body>
+</html>
