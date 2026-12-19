@@ -164,7 +164,7 @@ let _dirty = false;
 setInterval(function(){
   if (!_dirty || !S.att || S.att.status !== "in_progress" || !S.att.key) return;
   _dirty = false;
-  postApi({a:"save", t:TOKEN, k:S.att.key, attempt:{answers:S.att.answers, tabSwitches:S.att.tabSwitches||0}}).then(function(r){ if (!r || !r.ok) _dirty = true; }).catch(function(){ _dirty = true; });
+  postApi({a:"save", t:TOKEN, k:S.att.key, attempt:{answers:S.att.answers, tabSwitches:S.att.tabSwitches||0, times:S.att.times||{}}}).then(function(r){ if (!r || !r.ok) _dirty = true; }).catch(function(){ _dirty = true; });
 }, 20000);
 /* ===== hết PATCH ===== */
 /* ============================================== */
@@ -366,6 +366,10 @@ async function createAttempt(lv, name, email){
   startTest(lv, a);
 }
 function persist(patch){
+  if (patch.answers){   /* PATCH: ghi lại thời điểm chọn/chỉnh từng câu (mili-giây kể từ lúc bắt đầu) để phát hiện chọn dồn dập */
+    const nowMs = Date.now() - (S.att.startedAt || Date.now()); S.att.times = S.att.times || {};
+    for (const k of Object.keys(patch.answers)){ if (S.att.answers[k] === patch.answers[k]) continue; const tm = S.att.times[k] || (S.att.times[k] = {f:nowMs, n:0}); tm.l = nowMs; tm.n++; }
+  }
   if (patch.answers) patch = {...patch, answers:{...S.att.answers, ...patch.answers}};
   Object.assign(S.att, patch); _dirty = true;   /* PATCH: đánh dấu cần tự lưu lên máy chủ */
   lsSet(PFX+S.level, S.att);
@@ -495,33 +499,20 @@ async function send(a){
   }catch(e){ return false; }
 }
 
-function renderDone(lv, auto, state){
+function renderDone(lv, auto, state){   /* PATCH */
   const a = S.attempts[lv];
-  if (!state) state = a.sent ? "sent" : (SUBMIT_URL ? "manual" : "manual");
-  const code = encodeCode(a);
-  const fname = `bai-test-${lv}-${slug(a.name)}.json`;
-  const ta = el("textarea",{class:"codebox",id:"code-out",readonly:true}); ta.value = code;
-  const msg = el("span",{class:"muted"});
-  const backup = el("div",{class:"stack"},
-    el("div",{class:"row"},
-      el("button",{class:"btn "+(state==="manual"?"primary":""),onclick:()=>downloadText(fname, JSON.stringify(a,null,2))},"Tải file bài làm (.json)"),
-      el("button",{class:"btn",onclick:async()=>{
-        try{ await navigator.clipboard.writeText(code); msg.textContent="Đã sao chép mã bài làm."; }
-        catch(e){ ta.focus(); ta.select(); msg.textContent="Mã đã được bôi đen, nhấn Ctrl+C để sao chép."; }
-      }},"Sao chép mã bài làm"),
-      state==="manual" && SUBMIT_URL ? el("button",{class:"btn",onclick:async(e)=>{ e.target.disabled=true; const ok=await send(a); a.sent=ok; lsSet(PFX+lv,a); renderDone(lv,auto,ok?"sent":"manual"); }},"Thử gửi lại") : null,
-      msg),
-    ta);
-  let head;
-  if (state==="sending") head = el("div",{class:"note"}, el("p",{text:"Đang gửi bài làm…"}));
-  else if (state==="sent") head = el("div",{class:"note ok"}, el("p",{},el("b",{text:"Bài làm đã được gửi về hệ thống. "}), `${HR_CONTACT[0].toUpperCase()+HR_CONTACT.slice(1)} sẽ chấm phần tự luận và liên hệ với bạn. Bạn có thể tải thêm file bài làm để lưu lại.`));
-  else head = el("div",{class:"note warn"}, el("p",{},el("b",{text:"Bước cuối: gửi bài làm. "}), `Bấm "Tải file bài làm" và gửi file đó qua email cho ${HR_CONTACT}. Nếu không đính kèm được file, sao chép mã bài làm bên dưới và dán vào email.`));
-  mount(el("div",{class:"wrap stack",style:"max-width:760px"},
+  if (!state) state = a.sent ? "sent" : "manual";
+  const sent = state === "sent";
+  if (state === "manual" && !S.retrying){   /* chưa gửi được: tự gửi lại mỗi 5 giây cho đến khi máy chủ nhận */
+    S.retrying = true;
+    (async function loop(){ for(;;){ const ok = await send(a); if (ok){ a.sent = true; lsSet(PFX+lv, a); S.retrying = false; return renderDone(lv, auto, "sent"); } await new Promise(r=>setTimeout(r,5000)); } })();
+  }
+  mount(el("div",{class:"wrap stack",style:"max-width:680px"},
     el("div",{class:"eyebrow",text:"Đã nộp bài"}),
-    el("h1",{text:`Cảm ơn ${a.name||"bạn"} đã hoàn thành bài ${BANK[lv].title}`}),
-    el("p",{class:"muted",text:(auto?"Hết giờ, hệ thống đã tự nộp bài. ":"")+`Nộp lúc ${fmtDate(a.submittedAt)} · ${answeredCount(lv,a.answers||{})}/${allQ(lv).length} câu đã trả lời.`}),
-    head, state==="sending" ? null : backup,
-    el("div",{}, el("button",{class:"btn",onclick:renderHome},"Về trang đầu"))));
+    el("h1",{text:"Cảm ơn "+(a.name||"bạn")+" đã hoàn thành bài test"}),
+    el("p",{style:"font-size:18px;line-height:1.6;margin:0"}, sent
+      ? "Bài test của bạn đã được gửi về hệ thống. Bộ phận tuyển dụng sẽ liên hệ với bạn trong thời gian sớm nhất."
+      : "Đang gửi bài làm về hệ thống, vui lòng không đóng trang này…")));
 }
 </script>
 </body>
