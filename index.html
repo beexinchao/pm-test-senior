@@ -368,7 +368,7 @@ async function createAttempt(lv, name, email){
 function persist(patch){
   if (patch.answers){   /* PATCH: ghi lại thời điểm chọn/chỉnh từng câu (mili-giây kể từ lúc bắt đầu) để phát hiện chọn dồn dập */
     const nowMs = Date.now() - (S.att.startedAt || Date.now()); S.att.times = S.att.times || {};
-    for (const k of Object.keys(patch.answers)){ if (S.att.answers[k] === patch.answers[k]) continue; const tm = S.att.times[k] || (S.att.times[k] = {f:nowMs, n:0}); tm.l = nowMs; tm.n++; }
+    for (const k of Object.keys(patch.answers)){ if (S.att.answers[k] === patch.answers[k]) continue; const tm = S.att.times[k] || (S.att.times[k] = {f:nowMs, n:0}); tm.l = nowMs; tm.n++; if (typeof patch.answers[k] === 'number'){ tm.h = tm.h || []; if (tm.h.length < 40) tm.h.push([patch.answers[k], nowMs]); } }
   }
   if (patch.answers) patch = {...patch, answers:{...S.att.answers, ...patch.answers}};
   Object.assign(S.att, patch); _dirty = true;   /* PATCH: đánh dấu cần tự lưu lên máy chủ */
